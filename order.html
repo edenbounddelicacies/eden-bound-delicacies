@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Place Your Order - Eden Bound Delicacies</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fdfaf6;
+            color: #333;
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+        h1 { color: #5d4037; border-bottom: 2px solid #8d6e63; }
+        form { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        label { display: block; margin-top: 15px; font-weight: bold; }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box; /* Ensures padding doesn't affect width */
+        }
+        .submit-btn {
+            background-color: #2e7d32;
+            color: white;
+            padding: 15px;
+            border: none;
+            width: 100%;
+            margin-top: 20px;
+            cursor: pointer;
+            font-size: 16px;
+            border-radius: 4px;
+        }
+        .submit-btn:hover { background-color: #1b5e20; }
+        .back-link { display: block; margin-top: 20px; text-align: center; color: #5d4037; }
+    </style>
+<head>
+<body>
+
+    <h1>Place Your Order</h1>
+    <p>Please fill out the form below to order our premium groundnuts.</p>
+
+        <!-- Updated Form Tag with Redirect -->
+    <form action="https://formsubmit.co/edenbounddelicacies@gmail.com" method="POST" id="orderForm">
+        
+        <!-- This line sends the customer back to your home page after they order -->
+        <input type="hidden" name="_next" value="https://yourwebsite.com">
+        
+        <!-- Standard form fields -->
+        <label for="product">Select Product:</label>
+        <select id="product" name="product" onchange="updateForm()">
+            <option value="raw-groundnuts">Raw Groundnuts</option>
+            <option value="roasted-peanuts">Roasted Peanuts</option>
+            <option value="Grinded-peanuts">Grinded peanuts</option>
+        </select>
+
+        <label for="quantity">Quantity:</label>
+        <div id="quantityContainer">
+            <input type="number" id="quantity" name="quantity" min="1" value="1">
+        </div>
+
+        <div id="priceBox" style="display:none; margin-top: 15px; padding: 10px; background: #e8f5e9; border: 1px solid #2e7d32; border-radius: 4px;">
+            <strong>Price: </strong> <span id="priceValue">Ksh 0</span>
+        </div>
+
+        <label for="name">Full Name:</label>
+        <input type="text" id="name" name="name" required placeholder="Enter your name">
+
+        <label for="phone">Phone Number:</label>
+        <input type="tel" id="phone" name="phone" required placeholder="+254...">
+
+        <label for="notes">delivery Instructions:</label>
+        <textarea id="notes" name="notes" rows="4" placeholder="Any special requests?"></textarea>
+
+        <button type="submit" class="submit-btn">Submit Order</button>
+    </form>
+
+    <a href="index.html" class="back-link">← Back to Home</a>
+
+    <script>
+        function updateForm() {
+            const product = document.getElementById('product').value;
+            const qContainer = document.getElementById('quantityContainer');
+            const priceBox = document.getElementById('priceBox');
+            
+            if (product === "Grinded-peanuts") {
+                // Added name="quantity" here so it sends in the email!
+                qContainer.innerHTML = `
+                    <select id="quantity" name="quantity" onchange="updatePrice()">
+                        <option value="1.5kg">1.5kg</option>
+                        <option value="800g">800g</option>
+                        <option value="400g">400g</option>
+                        <option value="200g">200g</option>
+                    </select>`;
+                priceBox.style.display = "block";
+                updatePrice();
+            } else {
+                qContainer.innerHTML = `<input type="number" id="quantity" name="quantity" min="1" value="1">`;
+                priceBox.style.display = "none";
+            }
+        }
+
+        function updatePrice() {
+            const qty = document.getElementById('quantity').value;
+            const priceValue = document.getElementById('priceValue');
+            
+            let price = "";
+            if (qty === "1.5kg") price = "Ksh 800";
+            else if (qty === "800g") price = "Ksh 500";
+            else if (qty === "400g") price = "Ksh 300";
+            else if (qty === "200g") price = "Ksh 200";
+            
+            priceValue.innerText = price;
+        }
+        // Removed the onsubmit alert to allow the email to send!
+    </script>
+
+</body>
+</html>
